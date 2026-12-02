@@ -70,3 +70,33 @@ Risultato globale a terminale: **Stazione con maggiore percentuale di umidità a
 ## Estensione facoltativa
 
 Individuare la categoria più frequente per ciascuna stazione. In caso di parità, riportare tutte le categorie a pari merito.
+
+
+## Interfaccia concordata
+
+### Studente A – main.py (branch interface)
+
+- `read_csv(path)`: legge il file CSV e restituisce una lista di dizionari.
+- `filter_dates(data, start, end)`: filtra i dati per data, con estremi inclusi e limiti facoltativi. Restituisce una lista di dizionari contenenti station e humidity, quest'ultima di tipo intero.
+- `save_csv(path, results)`: salva le statistiche nel file CSV di output.
+
+### Studente B – analysis.py (branch computation)
+
+- `classify_humidity(humidity)`: riceve un valore intero di umidità e restituisce una stringa: low, medium oppure high.
+- `calculate_statistics(data)`: riceve la lista delle misurazioni filtrate e restituisce una lista di dizionari contenenti le statistiche per stazione.
+- `find_max_high(results)`: riceve le statistiche e restituisce l'identificativo della stazione con maggiore percentuale di umidità alta. In caso di parità, restituisce la stazione alfabeticamente precedente.
+
+### Strutture dati condivise
+
+Dati in ingresso:
+- station: stringa
+- humidity: intero
+
+Risultati:
+- station: stringa
+- n_low: intero
+- n_medium: intero
+- n_high: intero
+- pct_low: float
+- pct_medium: float
+- pct_high: float
